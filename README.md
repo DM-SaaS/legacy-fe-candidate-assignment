@@ -1,64 +1,54 @@
-# Take-Home Task: **Web3 Message Signer & Verifier**
+# Web3 Message Signer & Verifier
 React + Dynamic.xyz Headless Implementation (Frontend) | Node.js + Express (Backend)
 
-## 🎯 Objective
-Build a full-stack Web3 app that allows a user to:
-1. Authenticate using a **Dynamic.xyz embedded wallet headless implementation https://docs.dynamic.xyz/headless/headless-email** ⚠️ Do not simply implement the Widget ⚠️
-2. Enter and **sign a custom message** of the user's choosing
-3. Send the signed message to a **Node.js + Express** backend
-4. Backend verifies the signature and responds with validity + address
+[Demo Video](https://www.loom.com/share/afb581069a5c47e6bc3a52a0257d446a?sid=12450b65-2f30-4dee-a9d9-fb761428d88c)
 
-## 🔧 Requirements
+[Human Protocl](https://github.com/humanprotocol/human-protocol)
 
-### 🧩 Frontend (React 18+)
-* Integrate Dynamic.xyz Embedded Wallet
-* After authentication:
-   * Show connected wallet address
-   * Provide a form to input a custom message
-   * Let user sign the message
-   * Submit `{ message, signature }` to backend
-* Show result from backend:
-   * Whether the signature is valid
-   * Which wallet signed it
-* Allow signing multiple messages (show a local history)
+## Prerequisites
+Node.js >= 22
 
-**Note:** How you structure the React app is up to you — but the app complexity is high enough that good React patterns will shine through.
+pnpm >= 10.14.0
 
-### 🌐 Backend (Node.js + Express – required)
-* Create a REST API endpoint: `POST /verify-signature`
-* Accept:
-```json
-{ "message": "string", "signature": "string" }
+## 🌐 Backend (Node.js + Express + Typescript)
+
+### How to run local environment
 ```
-* Use `ethers.js` (or `viem`) to:
-   * Recover the signer from the signature
-   * Validate the signature
-* Return:
-```json
-{ "isValid": true, "signer": "0xabc123...", "originalMessage": "..." }
+pnpm install
+pnpm run dev
 ```
 
-## Behavior & Constraints
-* Session state can be in-memory (no DB required)
-* Message signing history should persist across React component state or localStorage
-* No third-party signature validation services — use raw `ethers.js`, `viem` or similar in backend
+### Future Improvements
+- More robust file structure.
 
-## 🚀 Submission Guidelines
-* Submit a **PR to the GitHub repo**
-* Include:
-   * Setup instructions for both frontend and backend in a README.md file
-   * Notes on any trade-offs made or areas you'd improve
-   * A test suite with all tests passing
-* Bonus: Implement headless **multi-factor auth** to seucre the user https://docs.dynamic.xyz/headless/headless-mfa
-* Bonus: Link to deployed version (e.g., Vercel frontend, Render backend)
+    For now, it's very simple router + service folder structure, but for most common backend system, it's using router + controller + model + service structure.
+- More unit tests.
 
-## ✅ Evaluation Focus
-| Area | Evaluated On |
-|------|-------------|
-| **React architecture** | Component design, state flow, hooks, separation of concerns |
-| **Dynamic.xyz usage** | Clean login, wallet context management, signing flow |
-| **Node.js + Express** | REST API correctness, signature validation logic, modularity |
-| **Code quality** | Readability, organization, error handling, TypeScript use |
-| **User experience** | Clear flows, responsive feedback, intuitive UI |
-| **Extensibility** | Evidence of scalable thought (e.g., room for auth, roles, message types) |
-| **Design** | Beautiful UX design skills are important to us. Make the app look and feel great |
+    Ideally, the code coverage of unit test should be more than 75%.
+
+## 🧩 Frontend (React 18+)
+### How to run local environment
+1. Copy `.env.sample`, and paste to `.env`.
+2. Install dependencies
+```
+pnpm install
+```
+3. Run development server
+```
+pnpm run dev
+```
+4. Run tests
+```
+pnpm run test
+```
+
+### Known issues
+- Login not working properly when MFA is enabled.
+- Creating an embedded wallet after login takes longer than expected in some cases.
+
+### Future Improvements.
+- Fix the known issues.
+- Setup eslint + prettier for better code formatting.
+- Write down more unit tests to increase code coverage percentage.
+- Use react-query for API calls.
+- Better UI for MFA device setup.
