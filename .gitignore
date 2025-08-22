@@ -1,0 +1,15 @@
+node_modules
+.env
+.history
+
+backend/node_modules
+backend/.env
+backend/.history
+
+frontend/node_modules
+frontend/.env
+frontend/.history
+
+
+backend/dist
+frontend/dist
