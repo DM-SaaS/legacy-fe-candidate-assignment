@@ -1,137 +1,102 @@
 # Web3 Message Signer & Verifier
 
-A full-stack Web3 app using **React + Dynamic.xyz Headless Embedded Wallet** (frontend) and **Node.js + Express** (backend).
+This project is a full-stack application that allows users to sign messages with their Ethereum wallet and verify signatures using a backend API.
+
+## Project Structure
+
+- **frontend/**: React app for user interaction, wallet connection, signing messages, and viewing local history.
+- **backend/**: Express API for verifying Ethereum signatures.
+
+## Features
+
+- Email-based OTP login and wallet creation via Dynamic.xyz.
+- Sign messages with your wallet and verify them.
+- Local history of signed messages.
+- Signature verification using [ethers.js](https://docs.ethers.org/).
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18+ recommended)
+- npm
 
 ---
 
-## 🎯 Objective
+## Backend Setup
 
-- Authenticate users via Dynamic.xyz headless embedded wallet (email OTP, no widget).
-- Allow users to sign custom messages.
-- Send signed messages to backend for verification.
-- Backend verifies signature and responds with validity and signer address.
-- Show signing history locally.
+1. Install dependencies:
 
----
-
-## 🧩 Frontend (`/frontend`)
-
-- **Tech:** React 18+, TypeScript, TailwindCSS, Dynamic.xyz SDK.
-- **Features:**
-  - Headless email OTP authentication (Dynamic.xyz).
-  - Display connected wallet address.
-  - Form to input and sign custom messages.
-  - Submit `{ message, signature }` to backend.
-  - Show verification result (validity, signer address).
-  - Local history of signed messages (persisted in localStorage).
-  - Responsive, modern UI.
-
-### Setup
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-- Configure `.env`:
-  ```
-  VITE_DYNAMIC_ENVIRONMENT_ID=your_dynamic_env_id
-  VITE_BACKEND_URL=http://localhost:4000
-  ```
-
----
-
-## 🌐 Backend (`/backend`)
-
-- **Tech:** Node.js, Express, TypeScript, ethers.js.
-- **Features:**
-  - REST API endpoint: `POST /verify-signature`
-    - Accepts `{ message: string, signature: string }`
-    - Uses ethers.js to recover signer and validate signature.
-    - Returns `{ isValid, signer, originalMessage }`
-  - No database required (stateless).
-  - CORS enabled for frontend communication.
-  - Test suite with Vitest and Supertest.
-
-### Setup
-
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-- Configure `.env`:
-  ```
-  PORT=4000
-  CORS_ORIGIN=http://localhost:3000
-  ```
-
-- Run tests:
-  ```bash
-  npm test
-  ```
-
----
-
-## 🚀 Bonus Features
-
-- **Multi-factor authentication (MFA):** Optionally implement headless MFA via Dynamic.xyz.
-- **Deployment:** Easily deployable to Vercel (frontend) and Render (backend).
-
----
-
-## 📝 Trade-offs & Improvements
-
-- **No DB:** Message history is local only; not shared across devices.
-- **Error Handling:** Basic error feedback; could be extended for more granular UX.
-- **Extensibility:** Modular codebase for easy addition of roles, message types, or advanced auth.
-
----
-
-## ✅ Evaluation Focus
-
-| Area                | Evaluated On                                                      |
-|---------------------|-------------------------------------------------------------------|
-| React architecture  | Component design, state flow, hooks, separation of concerns       |
-| Dynamic.xyz usage   | Clean login, wallet context management, signing flow              |
-| Node.js + Express   | REST API correctness, signature validation logic, modularity      |
-| Code quality        | Readability, organization, error handling, TypeScript use         |
-| User experience     | Clear flows, responsive feedback, intuitive UI                    |
-| Extensibility       | Evidence of scalable thought (auth, roles, message types)         |
-| Design              | Beautiful, modern, and intuitive UX                              |
-
----
-
-## 📦 Folder Structure
-
-```
-/frontend   # React app (Dynamic.xyz, signing UI, history)
-/backend    # Express API (signature verification)
-```
-
----
-
-## 🖇️ Useful Links
-
-- [Dynamic.xyz Headless Docs](https://docs.dynamic.xyz/headless/headless-email)
-- [Dynamic.xyz MFA Docs](https://docs.dynamic.xyz/headless/headless-mfa)
-
----
-
-## 🏁 How to Run Locally
-
-1. Start backend:  
-   ```bash
-   cd backend && npm install && npm run dev
+   ```sh
+   cd backend
+   npm install
    ```
-2. Start frontend:  
-   ```bash
-   cd frontend && npm install && npm run dev
+
+2. Configure environment variables in `.env` (see `.env` for example):
+
    ```
-3. Open [http://localhost:3000](http://localhost:3000) in your browser.
+   PORT=4000
+   CORS_ORIGIN=http://localhost:3000
+   ```
+
+3. Start the backend server:
+
+   ```sh
+   npm run dev
+   ```
+
+   The API will be available at `http://localhost:4000`.
+
+4. Run backend tests:
+
+   ```sh
+   npm test
+   ```
 
 ---
 
-**Feel free to reach out with questions or suggestions!**
+## Frontend Setup
+
+1. Install dependencies:
+
+   ```sh
+   cd frontend
+   npm install
+   ```
+
+2. Copy `.env.example` to `.env` and set your Dynamic environment ID and backend URL:
+
+   ```
+   VITE_DYNAMIC_ENVIRONMENT_ID=your_dynamic_env_id
+   VITE_BACKEND_URL=http://localhost:4000
+   ```
+
+3. Start the frontend development server:
+
+   ```sh
+   npm run dev
+   ```
+
+   The app will be available at `http://localhost:3000`.
+
+---
+
+## Usage
+
+1. Open the frontend in your browser.
+2. Log in with your email (OTP).
+3. Sign a message with your wallet.
+4. View verification results and local history.
+
+---
+
+## Tech Stack
+
+- **Frontend**: React, Vite, TailwindCSS, Dynamic.xyz SDK
+- **Backend**: Express, ethers.js, TypeScript
+
+---
+
+## License
+
+MIT
