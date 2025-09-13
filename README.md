@@ -52,6 +52,12 @@ npm run test
 
 Add more tests in `server/tests/*.test.ts`.
 
+### Deployment
+Production deployments:
+
+- Client (web app): https://client-pwya.onrender.com
+- Backend (API): https://legacy-fe-candidate-assignment-9l42.onrender.com
+
 ### Future ideas (optional)
 - Add tests & ESLint
 - Persist history server-side
