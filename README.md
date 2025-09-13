@@ -41,6 +41,17 @@ npm run format:check
 ### Tech
 React 18, Dynamic headless auth, Tailwind CSS, React Query, Express, ethers v6, TypeScript.
 
+### Testing (server)
+Server tests use Vitest + Supertest.
+
+Run once:
+```
+cd server
+npm run test
+```
+
+Add more tests in `server/tests/*.test.ts`.
+
 ### Future ideas (optional)
 - Add tests & ESLint
 - Persist history server-side
