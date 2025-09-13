@@ -1,5 +1,6 @@
 import React from 'react';
 import Button from '../ui/Button';
+import Card from '../ui/Card';
 import type { SigningHistoryEntry } from './types';
 
 interface MessageHistoryProps {
@@ -11,7 +12,7 @@ interface MessageHistoryProps {
 const MessageHistory: React.FC<MessageHistoryProps> = ({ items, onClear, onClose }) => {
   if (!items.length) return null;
   return (
-    <div className="mt-4 border border-white/10 rounded-xl bg-white/5 backdrop-blur-sm shadow-card animate-fade-lift">
+    <Card className="mt-4 rounded-xl bg-white/5 backdrop-blur-sm shadow-card animate-fade-lift border-white/10">
       <div className="flex items-center justify-between px-4 py-2 border-b border-white/10">
         <div className="flex items-center gap-2">
           <h3 className="text-xs font-semibold tracking-wide text-slate-300">History</h3>
@@ -59,7 +60,7 @@ const MessageHistory: React.FC<MessageHistoryProps> = ({ items, onClear, onClose
           </li>
         ))}
       </ul>
-    </div>
+    </Card>
   );
 };
 

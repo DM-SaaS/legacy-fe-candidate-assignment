@@ -5,6 +5,7 @@ import AccountButton from './components/layout/AccountButton';
 import AccountModal from './components/auth/LoginModal';
 import AccountPanel from './components/layout/accountPanel/AccountPanel';
 import LandingConnectCTA from './components/layout/LandingConnectCTA';
+import Card from './components/ui/Card';
 
 export default function App() {
   const { user, primaryWallet } = useDynamicContext();
@@ -35,9 +36,9 @@ export default function App() {
           <LandingConnectCTA onConnect={() => setAuthOpen(true)} />
         ) : (
           <div className="mx-auto w-full max-w-xl space-y-6">
-            <div className="relative z-20 rounded-2xl border border-white/10 bg-white/10 backdrop-blur-xl shadow-card p-6">
+            <Card className="relative z-20" padding>
               <MessageSigner />
-            </div>
+            </Card>
           </div>
         )}
       </main>
