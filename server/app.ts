@@ -1,6 +1,6 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
-import { verifyMessage, getAddress } from 'ethers';
+import { verifySignature, SignatureVerificationError } from './services/signatureService.js';
 
 const app = express();
 app.use(cors());
@@ -20,24 +20,12 @@ app.post(
   async (req: Request<unknown, unknown, VerifyBody>, res: Response) => {
     try {
       const { message, signature } = req.body || {};
-      if (!message || !signature) {
-        return res.status(400).json({ error: 'Missing message or signature' });
+      const result = await verifySignature(message!, signature!);
+      return res.json(result);
+    } catch (err: any) {
+      if (err instanceof SignatureVerificationError) {
+        return res.status(err.status).json({ error: err.message });
       }
-      let recovered: string;
-      try {
-        recovered = await verifyMessage(message, signature);
-      } catch (err) {
-        return res.status(400).json({ error: 'Invalid signature format' });
-      }
-      // Normalize checksum address
-      let signer: string;
-      try {
-        signer = getAddress(recovered);
-      } catch {
-        signer = recovered;
-      }
-      return res.json({ isValid: true, signer, originalMessage: message });
-    } catch (err) {
       // eslint-disable-next-line no-console
       console.error('Verification error', err);
       return res.status(500).json({ error: 'Internal server error' });
