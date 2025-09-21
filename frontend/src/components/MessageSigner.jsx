@@ -20,33 +20,23 @@ export const MessageSigner = ({ user, onMessageSigned, onLoadingChange }) => {
       return;
     }
 
-    console.log('Debug: Starting message signing process');
-    console.log('Debug: primaryWallet:', primaryWallet);
-    console.log('Debug: message to sign:', message);
-
     setIsSigning(true);
     onLoadingChange(true);
 
     try {
       // Check if the wallet has the signMessage method
-      if (typeof primaryWallet.signMessage !== 'function') {
+      console.log('Debug: primaryWallet:', primaryWallet);
+      if (typeof primaryWallet.connector.signMessage !== 'function') {
         throw new Error('Wallet does not support signMessage method');
       }
-
-      console.log('Debug: Calling primaryWallet.signMessage...');
-      
       // Sign the message using the connected wallet
-      const signature = await primaryWallet.signMessage(message);
-      
-      console.log('Debug: Signature received:', signature);
+      const signature = await primaryWallet.connector.signMessage(message);
       
       // Send to backend for verification
       const response = await axios.post('/verify-signature', {
         message: message,
         signature: signature
       });
-
-      console.log('Debug: Backend response:', response.data);
 
       const result = {
         id: Date.now().toString(),
