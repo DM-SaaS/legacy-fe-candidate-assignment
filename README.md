@@ -26,7 +26,7 @@ A full-stack Web3 application that allows users to authenticate with Dynamic.xyz
 # Clone and install dependencies
 git clone <repository-url>
 cd web3-message-signer
-npm run install:all
+pnpm run install:all
 
 # Configure environment variables
 cp backend/env.example backend/.env
@@ -34,8 +34,8 @@ cp frontend/env.example frontend/.env
 # Edit .env files with your Dynamic.xyz environment ID and encryption key
 
 # Start development servers
-npm run dev:backend    # Starts backend on http://localhost:3001
-npm run dev:frontend   # Starts frontend on http://localhost:3000
+pnpm run dev:backend    # Starts backend on http://localhost:3001
+pnpm run dev:frontend   # Starts frontend on http://localhost:3000
 ```
 
 ### Get Dynamic.xyz Environment ID

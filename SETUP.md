@@ -36,15 +36,15 @@ web3-message-signer/
 ```bash
 # Clone the repository
 git clone <repository-url>
-cd web3-message-signer
+cd legacy-fe-candidate-assignment
 
 # Install backend dependencies
 cd backend
-npm install
+pnpm install
 
 # Install frontend dependencies
 cd ../frontend
-npm install
+pnpm install
 ```
 
 ### 2. Environment Configuration
