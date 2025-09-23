@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --grid-color: rgba(255, 255, 255, 0.04);
+    --grid-size: 22px;
+    --accent: 99 102 241; /* indigo-500 */
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+
+  body {
+    @apply antialiased font-sans;
+    background-color: rgb(2, 6, 23); /* slate-950 */
+    background-image:
+      radial-gradient(circle at 25% 15%, rgba(99, 102, 241, 0.14), transparent 40%),
+      radial-gradient(circle at 85% 35%, rgba(56, 189, 248, 0.12), transparent 40%),
+      radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 40%),
+      linear-gradient(to bottom right, rgba(15, 23, 42, 0.6), rgba(2, 6, 23, 0.9));
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Subtle grid overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size), var(--grid-size) var(--grid-size);
+    mask-image: radial-gradient(ellipse at center, black, transparent 62%);
+    opacity: 0.18;
+  }
+
+  ::selection {
+    background-color: rgba(var(--accent) / 0.35);
+    color: white;
+  }
+
+  /* Modern scrollbar (WebKit) */
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+  *::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.15);
+    border-radius: 9999px;
+    border: 2px solid rgba(2, 6, 23, 0.9);
+  }
+  *::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+}
