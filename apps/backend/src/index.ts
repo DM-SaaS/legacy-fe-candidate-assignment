@@ -1,9 +1,9 @@
-import express from 'express';
+import express, { type Express } from 'express';
 import cors from 'cors';
-import { z } from 'zod';
 import { ethers } from 'ethers';
+import { z } from 'zod';
 
-const app = express();
+const app: Express = express();
 const port = process.env.PORT || 4000;
 
 app.use(cors());
@@ -23,13 +23,14 @@ app.post('/verify-signature', async (req, res) => {
   if (!parse.success) {
     return res.status(400).json({ error: 'Invalid payload', details: parse.error.flatten() });
   }
+
   const { message, signature } = parse.data;
+
   try {
     const recoveredAddress = ethers.verifyMessage(message, signature);
-    // Minimal validation: ensure signature matches recovered address by re-signing is not possible here; verifyMessage is sufficient
     return res.json({ isValid: true, signer: recoveredAddress, originalMessage: message });
   } catch (error) {
-    return res.json({ isValid: false, signer: null, originalMessage: message });
+    return res.status(500).json({ isValid: false, signer: null, originalMessage: message });
   }
 });
 
@@ -40,6 +41,3 @@ if (require.main === module) {
 }
 
 export default app;
-
-
-
