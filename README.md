@@ -1,64 +1,197 @@
-# Take-Home Task: **Web3 Message Signer & Verifier**
-React + Dynamic.xyz Headless Implementation (Frontend) | Node.js + Express (Backend)
+# Web3 Message Signer & Verifier
 
-## 🎯 Objective
-Build a full-stack Web3 app that allows a user to:
-1. Authenticate using a **Dynamic.xyz embedded wallet headless implementation https://docs.dynamic.xyz/headless/headless-email** ⚠️ Do not simply implement the Widget ⚠️
-2. Enter and **sign a custom message** of the user's choosing
-3. Send the signed message to a **Node.js + Express** backend
-4. Backend verifies the signature and responds with validity + address
+Full-stack Web3 app with Dynamic.xyz headless authentication, message signing, and backend verification.
 
-## 🔧 Requirements
+## 🚀 Live Demo
 
-### 🧩 Frontend (React 18+)
-* Integrate Dynamic.xyz Embedded Wallet
-* After authentication:
-   * Show connected wallet address
-   * Provide a form to input a custom message
-   * Let user sign the message
-   * Submit `{ message, signature }` to backend
-* Show result from backend:
-   * Whether the signature is valid
-   * Which wallet signed it
-* Allow signing multiple messages (show a local history)
+- **Frontend (Vercel):** https://web3-app-web.vercel.app/
+- **Backend API (Render):** https://web3-app-swhb.onrender.com
 
-**Note:** How you structure the React app is up to you — but the app complexity is high enough that good React patterns will shine through.
+## Features
 
-### 🌐 Backend (Node.js + Express – required)
-* Create a REST API endpoint: `POST /verify-signature`
-* Accept:
-```json
-{ "message": "string", "signature": "string" }
+- **Headless email authentication** with OTP verification (no Dynamic widget)
+- **Multi-factor authentication** for enhanced security
+- **Custom message signing** with embedded wallet
+- **Signature verification** on Node.js backend
+- **Message history** with localStorage persistence
+- **Dark/light theme** toggle
+- **Responsive design** with modern UI
+
+## Tech Stack
+
+### Frontend (React 19)
+
+- **Dynamic.xyz** - Headless embedded wallet authentication
+- **Feature-Sliced Design** - Scalable architecture
+- **TypeScript** - Type safety throughout
+- **Tailwind CSS** - Styling with dark/light theme
+- **Radix UI** - Accessible components
+- **Vite** - Build tool
+- **Error Boundaries** - Graceful error handling
+- **Suspense** - Loading states
+- **Performance** - React.memo and useCallback optimizations
+
+### Backend (Node.js + Express)
+
+- **Domain-Driven Design** - Clean architecture
+- **Ethers.js** - Signature verification
+- **TypeScript** - Full type coverage
+- **Vitest** - Testing suite
+- **Modular structure** - Separated concerns
+
+## Setup Instructions
+
+### Prerequisites
+
+- Node.js 18+
+- pnpm (recommended package manager)
+
+### Installation
+
+1. **Clone and install dependencies:**
+
+```bash
+git clone https://github.com/DM-SaaS/legacy-fe-candidate-assignment.git
+cd legacy-fe-candidate-assignment
+pnpm install
 ```
-* Use `ethers.js` (or `viem`) to:
-   * Recover the signer from the signature
-   * Validate the signature
-* Return:
-```json
-{ "isValid": true, "signer": "0xabc123...", "originalMessage": "..." }
+
+2. **Environment setup:**
+
+Create `apps/web/.env`:
+
+```
+VITE_DYNAMIC_ENV_ID=env_idfdfq
+VITE_API_URL=http://localhost:4000
 ```
 
-## Behavior & Constraints
-* Session state can be in-memory (no DB required)
-* Message signing history should persist across React component state or localStorage
-* No third-party signature validation services — use raw `ethers.js`, `viem` or similar in backend
+Create `apps/api/.env` (optional):
 
-## 🚀 Submission Guidelines
-* Submit a **PR to the GitHub repo**
-* Include:
-   * Setup instructions for both frontend and backend in a README.md file
-   * Notes on any trade-offs made or areas you'd improve
-   * A test suite with all tests passing
-* Bonus: Implement headless **multi-factor auth** to seucre the user https://docs.dynamic.xyz/headless/headless-mfa
-* Bonus: Link to deployed version (e.g., Vercel frontend, Render backend)
+```
+PORT=4000
+```
 
-## ✅ Evaluation Focus
-| Area | Evaluated On |
-|------|-------------|
-| **React architecture** | Component design, state flow, hooks, separation of concerns |
-| **Dynamic.xyz usage** | Clean login, wallet context management, signing flow |
-| **Node.js + Express** | REST API correctness, signature validation logic, modularity |
-| **Code quality** | Readability, organization, error handling, TypeScript use |
-| **User experience** | Clear flows, responsive feedback, intuitive UI |
-| **Extensibility** | Evidence of scalable thought (e.g., room for auth, roles, message types) |
-| **Design** | Beautiful UX design skills are important to us. Make the app look and feel great |
+3. **Get Dynamic.xyz credentials:**
+
+- Sign up at [Dynamic.xyz](https://dynamic.xyz)
+- Create a new project
+- Copy your Environment ID
+- Add it to `VITE_DYNAMIC_ENV_ID`
+
+### Running the app
+
+**Development mode:**
+
+```bash
+# Start backend (terminal 1)
+pnpm --filter api dev
+
+# Start frontend (terminal 2)
+pnpm --filter web dev
+```
+
+**Production build:**
+
+```bash
+pnpm build
+pnpm --filter api start
+pnpm --filter web preview
+```
+
+### Testing
+
+```bash
+# Run backend tests
+pnpm --filter api test
+
+# Watch mode
+pnpm --filter api test:watch
+```
+
+## Architecture Highlights
+
+### Backend - Domain-Driven Design + Hexagonal Architecture
+
+```
+apps/api/src/
+├── modules/signature/           # Bounded Context
+│   ├── domain/                  # Core Business Logic
+│   │   ├── entities/            # Domain Entities
+│   │   ├── value-objects/       # Value Objects
+│   │   └── errors.ts            # Domain Errors
+│   ├── app/                     # Application Layer
+│   │   └── use-cases/           # Business Use Cases
+│   ├── infra/                   # Infrastructure Layer
+│   │   ├── ports/               # Interfaces
+│   │   └── adapters/            # External Implementations
+│   └── __tests__/               # Domain Tests
+└── core/                        # Shared Kernel
+    └── http/                    # HTTP Infrastructure
+```
+
+**Key Patterns:**
+
+- **Clean separation** of domain, application, and infrastructure layers
+- **Value objects** for type safety (Address, Message, SignatureHex)
+- **Use cases** for business logic isolation
+- **Ports & adapters** pattern for external dependencies
+- **Comprehensive test coverage** for domain logic
+
+### Frontend - Feature-Sliced Design
+
+```
+apps/web/src/
+├── shared/                      # Shared Kernel
+│   ├── ui/                      # Reusable Components
+│   ├── api/                     # API Layer
+│   └── lib/                     # Utilities
+├── entities/                    # Business Entities
+│   ├── wallet/                  # Wallet Entity
+│   ├── signature/               # Signature Entity
+│   └── history/                 # History Entity
+├── features/                    # Business Features
+│   ├── auth/                    # Authentication
+│   ├── sign-message/            # Message Signing
+│   └── verify-signature/        # Signature Verification
+├── widgets/                     # Composite Blocks
+│   └── signer-panel/            # Main Signer Widget
+└── pages/                       # Application Pages
+    └── home/                    # Home Page
+```
+
+**Key Patterns:**
+
+- **Layered architecture** - shared, entities, features, widgets, pages
+- **Public APIs** through index.ts files
+- **Isolated features** - auth, sign-message, verify-signature
+- **Reusable entities** - wallet, signature, history
+- **Error boundaries** for fault tolerance
+- **Suspense boundaries** for loading states
+- **React optimizations** - memo and useCallback for performance
+
+## Trade-offs & Improvements
+
+### Trade-offs Made
+
+- **In-memory storage** instead of database for simplicity
+- **Basic error handling** - could add more specific error types
+- **No rate limiting** on API endpoints
+
+### Areas for Improvement
+
+- **Database integration** for persistent data
+- **User roles & permissions** system
+- **Batch signing** for multiple messages
+- **Export/import** functionality for signatures
+- **Real-time notifications** for signature events
+- **Advanced MFA** with biometric options
+- **Audit logging** for compliance
+
+## Testing Coverage
+
+- **Domain entities** - SignatureProof, value objects
+- **Use cases** - signature verification logic
+- **Value object validation** - Address, Message, SignatureHex
+- **Integration tests** for API endpoints
+
+The app demonstrates production-ready patterns with clean architecture, proper error handling, and scalable design decisions.
