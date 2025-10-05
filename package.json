@@ -1,0 +1,34 @@
+{
+  "name": "web3-signer-verifier",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "packageManager": "yarn@4.10.3",
+  "scripts": {
+    "build": "yarn workspaces foreach --all --parallel --topological run build",
+    "dev": "concurrently \"yarn workspace backend run dev\" \"yarn workspace frontend run dev\"",
+    "test": "yarn workspaces foreach --all run test",
+    "test:watch": "yarn workspaces foreach --all run test:watch",
+    "test:coverage": "yarn workspaces foreach --all run test -- --coverage",
+    "lint": "yarn workspaces foreach --all run lint",
+    "lint:fix": "yarn workspaces foreach --all run lint:fix",
+    "type-check": "yarn workspaces foreach --all run type-check",
+    "clean": "yarn workspaces foreach --all run clean"
+  },
+  "devDependencies": {
+    "@types/eslint-plugin-jsx-a11y": "^6",
+    "@typescript-eslint/eslint-plugin": "^8.45.0",
+    "@typescript-eslint/parser": "^8.45.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^6.1.0",
+    "typescript": "^5.2.2"
+  },
+  "dependencies": {
+    "mini-svg-data-uri": "^1.4.4"
+  }
+}
