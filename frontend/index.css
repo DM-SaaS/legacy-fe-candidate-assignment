@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@theme {
+  --color-primary: #4f73cb;
+  --color-secondary: #167ef7;
+
+  --color-neutral-black: #202020;
+  --color-neutral-black2: #3e3e3e;
+  --color-neutral-border: #ededed;
+  --color-neutral-close: #737373;
+  --color-neutral-label: #585858;
+  --color-neutral-background: #f8fafb;
+  --color-neutral-background2: #e8e8e8;
+  --color-neutral-border2: #eceff4;
+  --color-neutral-constrast: #fbfbfb;
+  --color-neutral-success: #35906b;
+
+  --color-gray-tint0: #ececec;
+  --color-gray-tint1: #e5e2e380;
+  --color-gray-tint2: #4b4b4b;
+  --color-gray-tint3: #7b7b7b;
+  --color-gray-tint4: #616161;
+  --color-gray-tint5: #f7f7f7;
+  --color-gray-tint6: #545454;
+  --color-gray-tint7: #e2e2e2;
+  --color-gray-tint8: #f5f5f5;
+  --color-gray-tint9: #787878;
+  --color-gray-tint10: #818181;
+  --color-gray-tint11: #606060;
+  --color-gray-tint12: #5a5a5a;
+  --color-gray-tint13: #eaecf0;
+  --color-gray-tint14: #f2f2f2;
+  --color-gray-tint15: #e3e3e3;
+  --color-gray-tint16: #868686;
+  --color-gray-tint17: #969696;
+  --color-gray-tint18: #d4d4d4;
+
+  --color-blue-tint0: #3873e0;
+  --color-blue-tint1: #4f73cb;
+  --color-blue-tint2: #f5faff;
+  --color-blue-tint3: #4f73cb1c;
+  --color-blue-tint4: #cdcdcd17;
+  --color-blue-tint5: #4f73cb14;
+
+  --color-green-tint0: #d3efda;
+  --color-green-tint1: #166c3b;
+  --color-green-tint2: #166c3b;
+  --color-green-tint3: #67c2b9;
+  --color-green-tint4: #50b0a4;
+  --color-green-tint5: #eaf6ed;
+  --color-green-tint6: #d7f8ec;
+  --color-green-tint7: #45721c;
+  --color-green-tint8: #266c4f;
+  --color-green-tint9: #80d28a29;
+  --color-green-tint10: #67b474;
+  --color-green-tint11: #3cb371;
+
+  --color-yellow-tint0: #f3bd7c;
+  --color-yellow-tint1: #fdf2dc;
+  --color-yellow-tint7: #845201;
+
+  --color-red-tint0: #bb032a;
+  --color-red-tint1: #fff0ee;
+  --color-red-tint2: #ffe1de;
+  --color-red-tint3: #dd5555;
+  --color-red-tint4: #f38b8b;
+
+  --color-orange-tint0: #a33b04;
+  --color-orange-tint1: #fff0e9;
+  --color-orange-tint2: #fee2d4;
+  --color-orange-tint3: #ffa96f;
+  --color-orange-tint4: #ffa500;
+}
