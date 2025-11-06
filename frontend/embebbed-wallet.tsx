@@ -1,5 +1,13 @@
-import { DynamicEmbeddedWidget } from "@dynamic-labs/sdk-react-core";
+import { useDynamicContext } from "@dynamic-labs/sdk-react-core";
+
+import { Authentication } from "./authentication";
 
 export const EmbeddedWallet = () => {
-  return <DynamicEmbeddedWidget />;
-};  
+  const { user } = useDynamicContext();
+
+  if (!user) {
+    return <Authentication />;
+  }
+
+  return <></>;
+};
