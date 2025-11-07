@@ -10,7 +10,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <DynamicContextProvider settings={{ 
       environmentId: import.meta.env.VITE_DYNAMIC_XYZ_ENVIRONMENT_ID,
-      walletConnectors: [ EthereumWalletConnectors],
+      walletConnectors: [EthereumWalletConnectors],
     }}>
       <App />
     </DynamicContextProvider>
