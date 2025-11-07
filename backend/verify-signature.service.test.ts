@@ -1,3 +1,4 @@
+import { Container } from 'typedi';
 import { VerifySignatureService } from './verify-signature.service';
 import { Wallet } from 'ethers';
 
@@ -7,7 +8,8 @@ describe('VerifySignatureService', () => {
   const originalConsoleError = console.error;
 
   beforeEach(() => {
-    service = new VerifySignatureService();
+    Container.reset();
+    service = Container.get(VerifySignatureService);
     // Create a new wallet for each test
     wallet = Wallet.createRandom();
     console.error = jest.fn();

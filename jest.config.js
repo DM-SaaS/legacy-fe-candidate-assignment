@@ -22,6 +22,7 @@ export default {
       displayName: 'backend',
       testEnvironment: 'node',
       testMatch: ['<rootDir>/backend/**/*.test.ts'],
+      setupFilesAfterEnv: ['<rootDir>/backend/jest.setup.js'],
       preset: 'ts-jest/presets/default-esm',
       extensionsToTreatAsEsm: ['.ts'],
       moduleNameMapper: {
@@ -40,7 +41,7 @@ export default {
       displayName: 'frontend',
       testEnvironment: 'jsdom',
       testMatch: ['<rootDir>/frontend/**/*.test.{ts,tsx}'],
-      setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
+      setupFilesAfterEnv: ['<rootDir>/frontend/jest.setup.js'],
       preset: 'ts-jest/presets/default-esm',
       extensionsToTreatAsEsm: ['.ts', '.tsx'],
       moduleNameMapper: {
