@@ -1,11 +1,11 @@
 import { Toaster } from 'sonner';
-import { EmbeddedWallet } from "./embebbed-wallet";
+import { AppRouter } from "./app-router";
 
 
 export const App = () => {
   return (
     <>
-      <EmbeddedWallet />
+      <AppRouter />
       <Toaster />
     </>
   );
