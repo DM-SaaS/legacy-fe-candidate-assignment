@@ -1,5 +1,5 @@
 import { Service } from "typedi";
-import { getAddress, hashMessage, recoverAddress, verifyMessage } from "ethers";
+import { getAddress, hashMessage, recoverAddress, verifyMessage, Wallet } from "ethers";
 
 interface VerifySignatureResponse {
   isValid: boolean;
@@ -21,13 +21,8 @@ export class VerifySignatureService {
 
     try {
       const verifiedMessage = verifyMessage(message, signature);
-      const verifiedSigner = getAddress(verifiedMessage);
-      const digest = hashMessage(message);
-      const recoveredSigner = recoverAddress(digest, signature);
-
-      isValid = verifiedSigner === recoveredSigner;
-      signer = recoveredSigner;
-
+      signer = getAddress(verifiedMessage);
+      isValid = true;
     } catch (error) {
       console.error(error);
       isValid = false;
