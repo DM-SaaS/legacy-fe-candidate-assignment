@@ -43,8 +43,8 @@ export const SignedMessages = () => {
   };
 
   const formatAddress = (address: string | undefined) => {
-    if (!address) return '';
-    return `${address.slice(0, 6)}...${address.slice(-4)}`;
+    if (!address) return 'Not connected';
+    return address;
   };
 
   return (
@@ -66,7 +66,7 @@ export const SignedMessages = () => {
             <div>
               <p className="text-sm font-medium text-slate-500 mb-1">Connected Wallet</p>
               <p className="text-lg font-mono text-slate-900">
-                {primaryWallet?.address ? formatAddress(primaryWallet.address) : 'Not connected'}
+                {formatAddress(primaryWallet?.address)}
               </p>
             </div>
             <div className="h-3 w-3 rounded-full bg-green-500 animate-pulse"></div>
@@ -89,11 +89,11 @@ export const SignedMessages = () => {
               <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-2">
                 Message
               </label>
-              <textarea
+              <input
                 id="message"
                 name='message'
                 placeholder='Enter your message to sign...'
-                rows={4}
+                type='text'
                 className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-slate-900 placeholder:text-slate-400 bg-white resize-none"
                 required
               />
