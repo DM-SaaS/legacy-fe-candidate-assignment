@@ -14,7 +14,8 @@ export const SignedMessages = () => {
   const onSubmitMessageHandler = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
 
-    const message = event.currentTarget.message.value;
+    const target = event.target as HTMLFormElement;
+    const message = target.message.value;
 
     if (!primaryWallet) {
       throw new Error('No primary wallet found');
@@ -38,6 +39,7 @@ export const SignedMessages = () => {
     }
 
     setSignedMessages([{ message, signature }, ...signedMessages]);
+    target.reset();
   };
 
   return <div>
