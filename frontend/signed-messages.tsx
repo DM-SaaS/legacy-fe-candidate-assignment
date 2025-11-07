@@ -1,15 +1,12 @@
 import { useDynamicContext } from "@dynamic-labs/sdk-react-core";
-import { FormEvent, useState } from "react";
+import { FormEvent } from "react";
 import { toast } from 'sonner';
 
-interface SignedMessage {
-  message: string;
-  signature: string;
-}
+import { useSignedMessages } from "./signed-messages.context";
 
 export const SignedMessages = () => {
   const { primaryWallet } = useDynamicContext();
-  const [signedMessages, setSignedMessages] = useState<SignedMessage[]>([]);
+  const { signedMessages, addSignedMessage } = useSignedMessages();
 
   const onSubmitMessageHandler = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
@@ -38,7 +35,7 @@ export const SignedMessages = () => {
       throw new Error('Invalid signature');
     }
 
-    setSignedMessages([{ message, signature }, ...signedMessages]);
+    addSignedMessage({ message, signature });
     target.reset();
   };
 
