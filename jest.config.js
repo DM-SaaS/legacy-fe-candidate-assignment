@@ -52,9 +52,7 @@ export default {
           'ts-jest',
           {
             useESM: true,
-            tsconfig: {
-              jsx: 'react-jsx',
-            },
+            tsconfig: 'tsconfig.test.json',
           },
         ],
       },
