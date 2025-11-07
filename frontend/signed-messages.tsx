@@ -33,7 +33,10 @@ export const SignedMessages = () => {
     });
 
     const data = await serverResponse.json();
-    console.log(data);
+
+    if (!data.isValid) {
+      return;
+    }
 
     setSignedMessages([{ message, signature }, ...signedMessages]);
     event.currentTarget.reset();
