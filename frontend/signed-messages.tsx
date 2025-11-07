@@ -4,11 +4,15 @@ import { toast } from 'sonner';
 
 import { useSignedMessages } from "./signed-messages.context";
 
+interface WithSignerResponse {
+  signer: string;
+}
+
 export const SignedMessages = () => {
   const { primaryWallet } = useDynamicContext();
   const { signedMessages, addSignedMessage } = useSignedMessages();
 
-  const onSubmitMessageHandler = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
+  const onSubmitMessageHandler = async (event: FormEvent<HTMLFormElement>): Promise<WithSignerResponse> => {
     event.preventDefault();
 
     const target = event.target as HTMLFormElement;
@@ -37,6 +41,8 @@ export const SignedMessages = () => {
 
     addSignedMessage({ message, signature });
     target.reset();
+
+    return serverResponse;
   };
 
   const formatAddress = (address: string | undefined) => {
@@ -77,7 +83,7 @@ export const SignedMessages = () => {
             key='message-form' 
             onSubmit={(event) => toast.promise(onSubmitMessageHandler(event), {
               loading: 'Signing message...',
-              success: 'Message signed successfully',
+              success: (data: WithSignerResponse) => `Message signed successfully\nby wallet ${data.signer}`,
               error: 'Failed to sign message',
             })}
             className="space-y-4"
