@@ -6,6 +6,7 @@ React + Dynamic.xyz Headless Implementation (Frontend) | Node.js + Express (Back
 - Install node on your machine(tested on MacOS Tahoe (26.0.1) running Node v20.19.3)
 - Create your account on https://www.dynamic.xyz/
  - Make sure the Email authentication method is enabled on the account [Settings](https://app.dynamic.xyz/dashboard/log-in-user-profile)
+ - You also need to configure your account automatically creates an embedded wallet on signup ([Embedded Wallets](https://app.dynamic.xyz/dashboard/embedded-wallets/dynamic))
  - Grab the environment information from the top-middle area of the logged in screen
 
 ## Installation
