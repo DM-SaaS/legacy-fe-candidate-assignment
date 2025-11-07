@@ -23,6 +23,17 @@ export const SignedMessages = () => {
     if (!signature) {
       return;
     }
+  
+    const serverResponse = await fetch(`${import.meta.env.VITE_BASE_API_URL}/verify-signature`, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+      method: "POST",
+      body: JSON.stringify({ message, signature }),
+    });
+
+    const data = await serverResponse.json();
+    console.log(data);
 
     setSignedMessages([{ message, signature }, ...signedMessages]);
     event.currentTarget.reset();

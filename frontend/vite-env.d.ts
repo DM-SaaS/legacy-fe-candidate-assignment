@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_DYNAMIC_XYZ_ENVIRONMENT_ID: string;
+  readonly VITE_API_URL: string;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;
