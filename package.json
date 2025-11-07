@@ -8,7 +8,12 @@
     "dev:backend": "nodemon --watch backend --ext ts --exec tsx ./backend/server.ts",
     "dev": "concurrently -k -n backend,frontend -c cyan,green \"npm run dev:backend\" \"npm run dev:frontend\"",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "jest",
+    "test:backend": "jest --selectProjects backend",
+    "test:frontend": "jest --selectProjects frontend",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "@dynamic-labs/ethereum": "4.44.0",
@@ -21,9 +26,13 @@
     "typedi": "0.10.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.17",
+    "@tailwindcss/postcss": "4.1.17",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.0",
+    "@testing-library/user-event": "14.6.1",
     "@types/cors": "2.8.19",
     "@types/express": "5.0.5",
+    "@types/jest": "30.0.0",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
     "@vitejs/plugin-react": "5.1.0",
@@ -31,8 +40,13 @@
     "concurrently": "9.2.1",
     "cors": "2.8.5",
     "express": "5.1.0",
+    "identity-obj-proxy": "3.0.0",
+    "jest": "30.2.0",
+    "jest-environment-jsdom": "30.2.0",
+    "jsdom": "27.1.0",
     "nodemon": "3.1.10",
     "tailwindcss": "4.1.17",
+    "ts-jest": "29.4.5",
     "tsx": "4.20.6",
     "typescript": "5.9.3",
     "vite": "7.2.1"
