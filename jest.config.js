@@ -49,11 +49,7 @@ export default {
       },
       transform: {
         '^.+\\.tsx?$': [
-          'ts-jest',
-          {
-            useESM: true,
-            tsconfig: 'tsconfig.test.json',
-          },
+          '<rootDir>/frontend/jest-transform-import-meta.cjs',
         ],
       },
     },
@@ -69,4 +65,3 @@ export default {
   coverageReporters: ['text', 'lcov', 'html'],
   verbose: true,
 };
-
