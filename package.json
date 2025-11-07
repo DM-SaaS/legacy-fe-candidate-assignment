@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "Web3 Message Signer & Verifier",
   "scripts": {
-    "dev": "vite",
+    "dev:frontend": "vite",
+    "dev:backend": "nodemon --watch server --ext ts --exec tsx ./backend/server.ts",
+    "dev": "concurrently -k -n backend,frontend -c cyan,green \"npm run dev:backend\" \"npm run dev:frontend\"",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },
@@ -11,12 +13,17 @@
     "@dynamic-labs/ethereum": "4.44.0",
     "@dynamic-labs/sdk-react-core": "4.44.0",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "express": "5.1.0"
   },
   "devDependencies": {
+    "@types/express": "5.0.5",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
     "@vitejs/plugin-react": "5.1.0",
+    "concurrently": "9.2.1",
+    "nodemon": "3.1.10",
+    "tsx": "4.20.6",
     "typescript": "5.9.3",
     "vite": "7.2.1"
   }
